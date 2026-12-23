@@ -4,61 +4,72 @@
  * مخزن، مسیر API و ظاهر پروژه تنظیم کنید.
  */
 window.DATASET_CONFIG = {
-  id: "project-name",
-  title: "نمونه مجموعه‌داده",
-  description: "این یک دیتاست آزمایشی است که برای نمایش امکانات قالب ساخته شده است. اطلاعات و رکوردها را با داده‌های واقعی پروژه خود جایگزین کنید.",
-  repository: "https://github.com/Laal-Community/dataset-template",
+  id: "afghanistan-cities-villages",
+  title: "شهرها و قریه‌های افغانستان",
+  description: "یک API عمومی و رایگان از حدود ۳۱ هزار شهر و قریهٔ افغانستان با مختصات جغرافیایی، ولایت، ولسوالی، ارتفاع و نفوس، با نام لاتین و هرجا موجود بوده نام دری و پشتو",
+  repository: "https://github.com/Laal-Community/dataset-afghanistan-cities-villages",
   publicBaseUrl: "https://laal-community.github.io",
   manifestUrl: "./api/manifest.json",
-  dataUrl: "./api/ProjectName",
-  recordsKey: "records",
-  pageSize: 4,
+  dataUrl: "./api/places",
+  recordsKey: "places",
+  pageSize: 25,
   locale: "fa",
   direction: "rtl",
   theme: {
-    background: "#f3eee5",
+    background: "#f2f3e6",
     surface: "#ffffff",
-    ink: "#242821",
-    muted: "#77796f",
-    accent: "#713c42",
-    accentSoft: "#efe3e2",
-    line: "#ded5c8",
-    code: "#292522"
+    ink: "#262a14",
+    muted: "#6f7454",
+    accent: "#6b7a1f",
+    accentSoft: "#e6eacb",
+    line: "#d9dcbf",
+    code: "#23261a"
   },
   fields: {
     id: { label: "شناسه", visible: true },
-    name: { label: "نام", visible: true },
-    category: { label: "دسته‌بندی", visible: true },
-    description: { label: "توضیحات", visible: true },
-    status: { label: "وضعیت", visible: true },
-    updatedAt: { label: "آخرین به‌روزرسانی", visible: true }
+    geonameId: { label: "شناسهٔ GeoNames", visible: false },
+    name: { label: "نام لاتین", visible: true },
+    local: { label: "نام محلی", visible: true },
+    localLang: { label: "زبان نام محلی", visible: false },
+    dari: { label: "دری", visible: false },
+    pashto: { label: "پښتو", visible: false },
+    kind: { label: "نوع (کد)", visible: false },
+    kindFa: { label: "نوع", visible: true },
+    feature: { label: "کد GeoNames", visible: false },
+    featureFa: { label: "جایگاه", visible: false },
+    province: { label: "ولایت", visible: true },
+    provinceLatin: { label: "ولایت (لاتین)", visible: false },
+    district: { label: "ولسوالی", visible: false },
+    districtLatin: { label: "ولسوالی (لاتین)", visible: true },
+    lat: { label: "عرض جغرافیایی", visible: true },
+    lon: { label: "طول جغرافیایی", visible: true },
+    elevation: { label: "ارتفاع (متر)", visible: false },
+    population: { label: "نفوس", visible: false }
   }
 };
 
 /* Page text in Pashto and English; Dari is the text above. Used by the language switch. */
 window.DATASET_CONFIG.i18n = {
   "ps": {
-    "title": "د ډېټاسېټ بېلګه",
-    "description": "دا یو ازمایښتي ډېټاسېټ دی چې د کينډۍ د امکاناتو د ښودلو لپاره جوړ شوی. معلومات او ریکارډونه د خپلې پروژې په ریښتینو معلوماتو بدل کړئ.",
+    "title": "د افغانستان ښارونه او کلي",
+    "description": "یو عام او وړیا API د افغانستان د شاوخوا ۳۱ زرو ښارونو او کلیو، د جغرافیايي کوارډینېټونو، ولایت، ولسوالۍ، لوړوالي او نفوس سره؛ لاتیني نوم او چېرې چې شته دري او پښتو نوم",
     "fields": {
-      "id": "پېژند",
-      "name": "نوم",
-      "category": "ډله",
-      "description": "تشریح",
-      "status": "حالت",
-      "updatedAt": "وروستی تازه‌کېدل"
+      "id": "پېژند", "geonameId": "د GeoNames پېژند", "name": "لاتیني نوم", "local": "سیمه‌ییز نوم",
+      "localLang": "د سیمه‌ییز نوم ژبه", "dari": "دري", "pashto": "پښتو", "kind": "ډول (کوډ)", "kindFa": "ډول",
+      "feature": "د GeoNames کوډ", "featureFa": "مقام", "province": "ولایت", "provinceLatin": "ولایت (لاتیني)",
+      "district": "ولسوالۍ", "districtLatin": "ولسوالۍ (لاتیني)", "lat": "عرض البلد", "lon": "طول البلد",
+      "elevation": "لوړوالی (متر)", "population": "نفوس"
     }
   },
   "en": {
-    "title": "Sample dataset",
-    "description": "A demo dataset that shows what the template can do. Replace the information and records with your project's real data.",
+    "title": "Cities and villages of Afghanistan",
+    "description": "A free public API of about 31,000 cities and villages in Afghanistan with coordinates, province, district, elevation and population, the Latin name and, where available, the Dari and Pashto names.",
     "fields": {
-      "id": "ID",
-      "name": "Name",
-      "category": "Category",
-      "description": "Description",
-      "status": "Status",
-      "updatedAt": "Last updated"
+      "id": "ID", "geonameId": "GeoNames ID", "name": "Latin name", "local": "Local name",
+      "localLang": "Local name language", "dari": "Dari", "pashto": "Pashto", "kind": "Kind (code)", "kindFa": "Kind",
+      "feature": "GeoNames code", "featureFa": "Status", "province": "Province", "provinceLatin": "Province (Latin)",
+      "district": "District", "districtLatin": "District (Latin)", "lat": "Latitude", "lon": "Longitude",
+      "elevation": "Elevation (m)", "population": "Population"
     }
   }
 };
